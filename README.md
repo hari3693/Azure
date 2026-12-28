@@ -690,7 +690,234 @@ N = NVIDIA / GPU
 
 H = High Performance Computing (HPC)
 
-Supported WorkloadsDevOps: Jenkins, Ansible, Docker (also commonly Terraform, Git/GitHub Actions, Kubernetes)Monitoring: Prometheus, Grafana (plus Azure-native Azure Monitor)   Supported Operating SystemsLinux (Ubuntu, Red Hat/RHEL, CentOS, Debian, SUSE, AlmaLinux)Windows (Windows Server 2019/2022/2025, Windows 11)   Ways to Deploy Azure Virtual MachinesAzure Portal — GUI/web-based, best for learning and quick manual setups.Azure CLI (az) — Cross-platform command-line tool (great in Bash/WSL).Azure PowerShell — Command-line/scripting tool favored by Windows and Microsoft-stack admins.ARM Templates / Bicep — Azure-native Infrastructure as Code (IaC).Terraform — Multi-cloud IaC (since you're already using it with AWS, it uses the same workflow for Azure).Azure SDKs / REST API — Programmatic deployment via Python, Java, Go, or .NET.(Quick note: In real-world DevOps teams, Terraform, Bicep, and Azure CLI are the most commonly used for automated, repeatable VM deployments.)
+**Supported Workloads**
+
+* **DevOps:** Jenkins, Ansible, Docker *(also commonly Terraform, Git/GitHub Actions, Kubernetes)*
+* **Monitoring:** Prometheus, Grafana *(plus Azure-native Azure Monitor)*
+
+
+
+**Supported Operating Systems**
+
+* **Linux** (Ubuntu, Red Hat/RHEL, CentOS, Debian, SUSE, AlmaLinux)
+* **Windows** (Windows Server 2019/2022/2025, Windows 11)
+
+
+
+**Ways to Deploy Azure Virtual Machines**
+
+1. **Azure Portal** — GUI/web-based, best for learning and quick manual setups.
+2. **Azure CLI (`az`)** — Cross-platform command-line tool (great in Bash/WSL).
+3. **Azure PowerShell** — Command-line/scripting tool favored by Windows and Microsoft-stack admins.
+4. **ARM Templates / Bicep** — Azure-native Infrastructure as Code (IaC).
+5. **Terraform** — Multi-cloud IaC (since you're already using it with AWS, it uses the same workflow for Azure).
+6. **Azure SDKs / REST API** — Programmatic deployment via Python, Java, Go, or .NET.
+
+*(Quick note: In real-world DevOps teams, **Terraform**, **Bicep**, and **Azure CLI** are the most commonly used for automated, repeatable VM deployments.)*
+
+Let us Create a Virtual Machine(VM)
+<img width="1917" height="1082" alt="image" src="https://github.com/user-attachments/assets/e767971c-1ee5-4f83-acdb-24b9670a7a9a" />
+<img width="1917" height="1099" alt="image" src="https://github.com/user-attachments/assets/7e663ac5-2018-442f-8919-0c370dde9b9d" />
+click on continue to create vm button
+<img width="1917" height="1091" alt="image" src="https://github.com/user-attachments/assets/7a258b64-36ff-48c6-a99b-476fbb1c4a8a" />
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/55218e39-0722-43d6-87e1-4e6e4673f264" />
+<img width="1917" height="1106" alt="image" src="https://github.com/user-attachments/assets/1fd7ae0e-3506-4121-ab67-629409159b55" />
+<img width="1917" height="1080" alt="image" src="https://github.com/user-attachments/assets/cacaaf18-536a-4185-a649-f25d8cee01fb" />
+<img width="1917" height="1140" alt="image" src="https://github.com/user-attachments/assets/760d6bdd-82a0-4a50-972e-5487cd85668a" />
+<img width="1917" height="1080" alt="image" src="https://github.com/user-attachments/assets/189b5c37-2840-4d82-85b9-701ab384980d" />
+<img width="1919" height="1077" alt="image" src="https://github.com/user-attachments/assets/44e1ddfe-02c4-4ac4-9123-ded03acb4d04" />
+click on create button
+<img width="1917" height="1107" alt="image" src="https://github.com/user-attachments/assets/64378dff-2c6f-4e94-ace5-a16a4cfadeb3" />
+click on Download private key and create resource button   - private click will be downloaded.
+<img width="1917" height="1077" alt="image" src="https://github.com/user-attachments/assets/cca7e7ea-27a0-4513-9789-7f1e5c483a2b" />
+private key is downloaded and vm creation in progress
+<img width="1917" height="1067" alt="image" src="https://github.com/user-attachments/assets/4a3a0e8d-efb5-4128-b63a-56232f1dc5e8" />
+click on go to resource option now
+<img width="1917" height="1077" alt="image" src="https://github.com/user-attachments/assets/1b9c988a-8775-4dee-b54c-0216733642d8" />
+
+Connect to the vm 
+open command prompt and run the wsl command > you will switch to ubuntu
+now run the below commands 
+mkdir -p ~/.ssh
+cp LinuxVM_key.pem ~/.ssh/
+chmod 400 ~/.ssh/LinuxVM_key.pem
+ssh -i ~/.ssh/LinuxVM_key.pem azureuser@20.219.95.145
+<img width="1120" height="1149" alt="image" src="https://github.com/user-attachments/assets/d9354921-f740-4306-9f5c-a73a5f91e082" />
+now we are connected to the vm sucessfully.
+
+now update the packages using the command 
+sudo apt update
+<img width="1096" height="182" alt="image" src="https://github.com/user-attachments/assets/f31065e6-dd33-4deb-9187-25643cd2ad67" />
+
+now install the nginx using the command
+sudo apt install nginx -y
+<img width="972" height="235" alt="image" src="https://github.com/user-attachments/assets/2e681fbc-9937-450b-a00d-60d916689a14" />
+installed the nginx sucessfully.
+
+now start the nginx using the command
+sudo systemctl start nginx
+<img width="935" height="87" alt="image" src="https://github.com/user-attachments/assets/e82993ff-01c9-4f83-8ab7-a21108a0f400" />
+
+enable the nginx service and check the status
+sudo systemctl enable nginx
+sudo systemctl status nginx
+<img width="1457" height="517" alt="image" src="https://github.com/user-attachments/assets/2d87285b-a952-4ab0-a4c1-aee610879b21" />
+
+now create the custom page using the command
+echo "<h1>Welcome to Azure Cloud</h1>
+<p>My first Azure Virtual Machine</p>" \
+| sudo tee /var/www/html/index.html
+<img width="791" height="197" alt="image" src="https://github.com/user-attachments/assets/1262f698-95a1-43aa-8e53-5f8ea23efc8d" />
+
+click on Networking
+<img width="1917" height="1087" alt="image" src="https://github.com/user-attachments/assets/1af9ec37-34e7-417e-a5a6-814cf74a5dab" />
+<img width="1917" height="1087" alt="image" src="https://github.com/user-attachments/assets/6bd037b0-b53a-4ddd-8593-2a408c67e257" />
+click on Create port rule button and select the inbound port rule.
+<img width="1917" height="1082" alt="image" src="https://github.com/user-attachments/assets/3f464fb5-f5ea-49fd-8f32-941cfb0abf4e" />
+<img width="1917" height="1096" alt="image" src="https://github.com/user-attachments/assets/24c827ed-5f71-4664-9b9b-d181769054d3" />
+click on Add rule button now.
+<img width="1917" height="1082" alt="image" src="https://github.com/user-attachments/assets/2292a210-415f-4663-ad23-6d631805d17e" />
+rule is created.
+
+now copy the public ip address and check in browser
+public ip - 20.219.95.145
+<img width="785" height="372" alt="image" src="https://github.com/user-attachments/assets/89cdf3a5-34ed-445e-8895-46bb7dfead49" />
+
+
+Azure Storage Accounts
+<img width="657" height="411" alt="image" src="https://github.com/user-attachments/assets/f0c2b85d-f35a-4c3d-aa9b-f1880c286387" />
+
+### 1. Types of Azure Storage Services
+
+Your mappings to AWS are all solid:
+
+* **Blob Storage** — Unstructured data (images, videos, logs, backups) → **AWS S3**
+* **Azure Files** — Managed network file shares (SMB/NFS) → **AWS EFS**
+* **Queue Storage** — Simple message queuing for decoupled apps → **AWS SQS**
+* **Table Storage** — NoSQL key-value / structured non-relational data → **AWS DynamoDB** *(for globally distributed multi-model NoSQL, Azure also offers **Cosmos DB**)*
+
+
+
+---
+
+### 2. Performance Tiers *(filling in your blank lines)*
+
+* **Standard (General-purpose v2 / GPv2):** Lower cost, backed by HDD/standard storage, and recommended for most workloads (blobs, files, queues, tables).
+* **Premium:** Backed by **SSDs** for low, consistent latency and high transaction rates/IOPS—ideal for high-performance databases, heavy I/O file shares, and low-latency workloads.
+
+
+
+---
+
+### 3. Access Tiers: Azure Blob Storage vs. AWS S3
+
+Your comparison is on track—just note that **Archive** is an **offline** tier requiring rehydration before reading.
+
+| Azure Tier | AWS S3 Equivalent | Access Pattern | Min. Retention* | Availability |
+| --- | --- | --- | --- | --- |
+| **Hot** | S3 Standard | Frequently accessed or modified data | None | Online (instant) |
+| **Cool** | S3 Standard-IA | Infrequently accessed data | 30 days | Online (instant) |
+| **Cold** | S3 Glacier Instant Retrieval | Rarely accessed data that still needs fast reads | 90 days | Online (instant) |
+| **Archive** | S3 Glacier Flexible / Deep Archive | Long-term archival with flexible latency | 180 days | Offline (rehydration takes hours) |
+
+**Deleting or moving data before the minimum retention window triggers a prorated early deletion charge.*
+
+*(Note: Azure also offers a **Smart tier** on supported GPv2 accounts, which automatically moves blobs between Hot, Cool, and Cold based on usage patterns without retrieval or early deletion fees.)*
+
+<img width="727" height="165" alt="image" src="https://github.com/user-attachments/assets/63ac5067-dcfb-40fd-bc2e-9479a66ee64a" />
+You have all four core Azure Storage redundancy options, their copy counts, and the failure scope each one protects against.
+
+A few small details (like **sync vs. async** replication, **durability nines**, and **read-access variants**) will make your notes complete for interviews and AZ-104:
+
+### Cleaned-Up Notes & Comparison
+
+| Option | Primary Region | Secondary Region | Total Copies | Durability (per year) | Protects Against |
+| --- | --- | --- | --- | --- | --- |
+| **LRS** (Locally Redundant Storage) | 3 synchronous copies within 1 datacenter/location | None | 3 | 99.999999999% (11 9s) | Local hardware / server rack / drive failures |
+| **ZRS** (Zone-Redundant Storage) | 3 synchronous copies across 3+ Availability Zones | None | 3 | 99.9999999999% (12 9s) | Entire datacenter / Availability Zone failure |
+| **GRS** (Geo-Redundant Storage) | LRS (3 synchronous copies) | LRS (3 copies, replicated asynchronously) | 6 | 99.99999999999999% (16 9s) | Full regional disaster |
+| **GZRS** (Geo-Zone-Redundant Storage) | ZRS (3 synchronous copies across 3+ AZs) | LRS (3 copies, replicated asynchronously) | 6 | 99.99999999999999% (16 9s) | Zone failure **and** regional disaster |
+
+### Key Details to Add to Your Notes
+
+* **Minor typo:** `DISATER` → **`DISASTER`**.
+
+
+* **RA-GRS & RA-GZRS (Read-Access variants):** By default, the secondary region in **GRS** and **GZRS** cannot be read until a failover occurs. If your app needs read access to the secondary region before a failover, use **RA-GRS** or **RA-GZRS**.
+* **Archive tier caveat:** The **Archive** access tier in Blob Storage is supported for LRS, GRS, and RA-GRS, but **not** for ZRS, GZRS, or RA-GZRS accounts.
+
+For a quick walkthrough of how to choose between these options in real-world and exam scenarios, check out [Azure Storage Redundancy Options: LRS, ZRS, GRS or GZRS?](https://www.youtube.com/watch?v=bcOMJARj354). This video compares the four redundancy models side by side from an AZ-104 perspective, reinforcing the concepts in your notes.
+
+Examples :
+Here is a real-world example for each Azure Storage redundancy option based on how critical the data is and what kind of outage you want to survive:
+
+* **LRS (Locally Redundant Storage)** — *Dev/test environments & regenerable data*
+* **Example:** Temporary build artifacts, test logs, or a **non-production QA/Dev environment** where files can easily be recreated or re-uploaded if lost. It keeps 3 copies in a single datacenter, making it the lowest-cost option.
+
+
+* **ZRS (Zone-Redundant Storage)** — *Single-region production apps*
+* **Example:** Product images, user uploads, or static assets for a **live e-commerce website** serving one region. Because data is copied synchronously across 3 availability zones, if a power or cooling failure takes down one datacenter, the website stays online with no manual failover.
+
+
+* **GRS (Geo-Redundant Storage)** — *Disaster recovery & compliance backups*
+* **Example:** **Financial transaction logs, medical records, or legal/audit archives** that must survive a regional disaster (like a flood or earthquake) and meet compliance rules requiring off-site backups. It stores 3 copies in your primary region (LRS) and asynchronously replicates 3 copies to a secondary region hundreds of miles away. *(Use **RA-GRS** if you also need read-only access to those files in the secondary region before a failover happens.)*
+
+
+* **GZRS (Geo-Zone-Redundant Storage)** — *Mission-critical enterprise workloads*
+* **Example:** A **core banking portal, hospital patient system, or high-traffic global platform** where downtime is unacceptable. It combines ZRS in the primary region (surviving a zone outage seamlessly) with GRS replication to a secondary region (surviving a full regional outage). *(Use **RA-GZRS** if users or apps also need immediate read access from the secondary region during a primary-region outage.)*
+
+
+
+For a deeper visual comparison of how these replication strategies behave during failures, watch [Azure Storage Redundancy Explained (LRS vs ZRS vs GRS vs RA-GZRS)](https://www.youtube.com/watch?v=IRlw8oAFkxM). This video walks through the practical differences between each redundancy tier so you can match them cleanly to real-world scenarios.
+
+Creation Of Storage Account(equavalent to S3 of AWS)
+<img width="1917" height="1082" alt="image" src="https://github.com/user-attachments/assets/5b313ac8-56c9-4f35-a69d-2f433e57b8fd" />
+<img width="1917" height="1086" alt="image" src="https://github.com/user-attachments/assets/29392e7f-fa5b-482a-9cf0-9d0a16575996" />
+<img width="1917" height="1083" alt="image" src="https://github.com/user-attachments/assets/166c30f3-5c3e-402b-b28c-dc32f231e8d4" />
+<img width="1917" height="1082" alt="image" src="https://github.com/user-attachments/assets/916d0d52-d4d1-4ab5-9b34-cd7ef37564f9" />
+click on Create button now.
+<img width="1917" height="1092" alt="image" src="https://github.com/user-attachments/assets/898fdd6c-1e54-49b0-b3c7-484c5b2a0c3c" />
+click on go to resource button now.
+<img width="1917" height="1080" alt="image" src="https://github.com/user-attachments/assets/de18404a-91e6-4da2-9cd4-fb0a9ba19680" />
+
+upload the object 
+<img width="1917" height="1095" alt="image" src="https://github.com/user-attachments/assets/7afd25a1-1cb3-4d8e-a6ad-5be397f2149a" />
+click on Upload button.
+give the name as image and upload the image
+<img width="1917" height="1077" alt="image" src="https://github.com/user-attachments/assets/1310e6d3-df3e-4f55-a397-f3a3897a3b9c" />
+click on Upload button now.
+<img width="1917" height="777" alt="image" src="https://github.com/user-attachments/assets/18b6ed0b-89af-41ff-a027-281b60d5e61f" />
+we can view the uploaded image.
+
+Option 1: Make the Image Publicly Accessible (2 steps)Enable it on the Storage Account:Go back to your myfirststorageblob storage account overview.In the left menu, expand Settings → Configuration (or click the Disabled link next to Blob anonymous access on the Overview page).Toggle Allow Blob anonymous access to Enabled and click Save.Change the Container Access Level:Go back into your image container.   Click Change access level in the top toolbar.   Select Blob (anonymous read access for blobs only) and click OK.Now refresh your image URL in the browser—it will load immediately.
+
+Option 2: Use a SAS URL (Safer — keeps the account private)If you don't want to make the storage account public:In your image container, click the ... menu on the far right of istockphoto-2015825825-612x612.jpg (or click the file name).   Select Generate SAS.Leave Read permission checked, keep the expiry time as needed, and click Generate SAS token and URL.Copy the Blob SAS URL and open it in your browser.
+
+follow the option 2
+<img width="1918" height="1095" alt="image" src="https://github.com/user-attachments/assets/9c299d7d-399d-4309-ad93-660c8b4bfac9" />
+<img width="1637" height="927" alt="image" src="https://github.com/user-attachments/assets/7261e187-c4f5-42c1-8ce2-49d9c7933238" />
+
+
+Two key Azure VM operations: **Azure Backup & Recovery** and **VM Billing States**. Here is a cleaned-up version with the missing third billing state (`Stopped (deallocated)`) filled in so it's complete.
+
+### 1. Azure Backup & Recovery
+
+* **Azure Backup:** Uses a **Recovery Services vault** to take scheduled snapshots of your VM (OS disk + data disks) so you can restore the entire VM, create a new VM from a backup, or recover individual files.
+* **Backup Policies (Retention):** Your note (`30 days, 365`, `31 — 1st`) refers to **retention rules**—for example, keeping **daily** recovery points for **30 days** (so the backup from day 31 rolls off once the 1st of the next cycle expires/overwrites it) and **monthly/yearly** recovery points for up to **365 days** (or longer for compliance).
+* **Backup Now & Restore:** After enabling backup on a VM, you can trigger an immediate manual snapshot (**Backup now**) instead of waiting for the scheduled time, then use **Restore VM** to roll back if something breaks.
+
+### 2. Azure VM States & Billing
+
+Your notes list two states that **still bill you for compute**—the key missing state is **`Stopped (deallocated)`**:
+
+| VM State | Compute (CPU/RAM) Billed? | Storage / OS Disk Billed? | Public IP / Networking | How to Enter |
+| --- | --- | --- | --- | --- |
+| **Running** | **Yes** | Yes | Retained | Start the VM |
+| **Stopped (allocated)** | **Yes** *(compute reserved)* | Yes | Retained | Shut down from *inside* the OS (e.g., `sudo shutdown` in Linux) |
+| **Stopped (deallocated)** | **No** | Yes | Dynamic IPs released; Static IPs retained & may be billed | Click **Stop** in the Azure Portal or run `az vm deallocate` |
+
+*(Key takeaway: When you finish practicing on your Linux VM, always click **Stop** in the **Azure Portal** so it moves to **`Stopped (deallocated)`**—running `sudo poweroff` inside SSH leaves it in `Stopped (allocated)`, where Azure generally keeps billing for the reserved CPU and RAM.)*
+
 
 
 
