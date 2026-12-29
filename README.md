@@ -1527,9 +1527,105 @@ Using the first subnet **`10.0.0.0/18`** (`10.0.0.0` – `10.0.63.255`) as an ex
 
 Day - 5
 <img width="872" height="511" alt="image" src="https://github.com/user-attachments/assets/12e0d745-14d0-40ac-bdab-0e6311b4a346" />
+<img width="1344" height="756" alt="image" src="https://github.com/user-attachments/assets/de035747-211a-44c2-ba2a-bcb5baa24288" />
+Here is a breakdown of the **Azure Virtual Network (VNet)** diagram and components from your two screenshots, explained with real-time examples:
+
+### 1. The 3-Tier VNet Architecture (First Image)
+
+The diagram shows a classic **3-tier application** placed inside a single **VNet**:
+
+* **Web Subnet:** The front layer (e.g., Nginx, React frontend, or Load Balancer) that handles user requests from the browser.
+* **Application Subnet:** The middle layer (e.g., Java, Python/Django, or Node.js backend APIs) that processes business logic.
+* **Database Subnet:** The deepest layer (e.g., MySQL, SQL Server) that stores sensitive data and stays completely private—never exposed directly to the internet.
+* **NAT Gateway (`private vnet → NAT Gateway → INTERNET`):**
+* Lets resources inside the private subnets reach **out** to the internet (for example, to run `apt update`, pull Docker images, or download security patches).
+* **Blocks** anyone on the internet from initiating an **inbound** connection directly to those private servers.
 
 
+### 2. Main Components of an Azure VNet (Second Image)
 
+| Component | What It Does | Real-Time Example |
+| --- | --- | --- |
+| **Address Space** | The overall IP range of the entire VNet | Giving your VNet `10.0.0.0/16` (65,536 total IPs) |
+| **Subnet** | Smaller networks carved inside the VNet | Splitting `10.0.0.0/16` into `web`, `application`, and `database` subnets |
+| **NIC (Network Interface)** | Connects a VM to a subnet | Like the network card inside a laptop that plugs it into the office LAN |
+| **NSG (Network Security Group)** | Filters **inbound and outbound** traffic at the subnet or NIC level | Allowing port `443` (HTTPS) to the Web subnet while blocking port `3306` (MySQL) from the internet |
+| **Route Table** | Controls where traffic goes (its **destination**) | Telling private subnet traffic destined for `0.0.0.0/0` (the internet) to go through the NAT Gateway |
+| **Public IP** | Supports direct internet-facing connectivity | Attached to a Load Balancer or jump box so users can reach it from outside Azure |
+| **NAT (NAT Gateway)** | Provides **outbound-only** internet connectivity for private subnets | Letting your private backend VM download software updates without having a Public IP |
+| **VNet Peering** | Connects two different VNets privately | Connecting a `Prod VNet` to a `Shared Services VNet` so servers talk over Microsoft's private backbone |
+| **Azure Firewall** | Centralized traffic inspection across the network | One main security checkpoint inspecting traffic for multiple peered VNets and subnets
+
+ |
+ 
+### How They Work Together in Real Time
+
+1. A customer opens your website → hits the **Public IP** on the **Web Subnet** (allowed by the **NSG** on port `443`).
+2. The web server talks to the **Application Subnet**, which queries the **Database Subnet** over private IPs via each VM's **NIC**.
+3. When the database or app server needs an OS patch, the **Route Table** sends that outbound request through the **NAT Gateway** out to the internet—keeping inbound access blocked.
+
+Network Security Group
+<img width="821" height="527" alt="image" src="https://github.com/user-attachments/assets/563c5971-545f-4281-8620-e0ff3edc2dba" />
+<img width="1141" height="548" alt="image" src="https://github.com/user-attachments/assets/68dbefb2-062b-43be-9823-3749d444afd4" />
+<img width="332" height="330" alt="image" src="https://github.com/user-attachments/assets/735a4f50-5981-436c-9a1a-610dd80e6d29" />
+Here is a clear breakdown of the **Azure Network Security Group (NSG)** diagrams and rule components from your three screenshots, explained with real-time examples:
+
+---
+### 1. How NSG Filtering Works (First Image)
+
+An **NSG** acts like a virtual firewall that inspects **incoming traffic** before it reaches your Virtual Machine (VM):
+
+* **Allowed:** If the traffic matches an **Allow** rule, it passes through to the **VM**.
+
+* **Not Allowed:** If the traffic matches a **Deny** rule (or doesn't match any allow rule), the **traffic is blocked** (`TRAFFIC BLOCKED` in the diagram) and never reaches the VM.
+
+---
+
+### 2. Where an NSG Attaches (Second Image)
+
+The hand-drawn side of the second diagram shows the exact network path from top to bottom:
+**VN (VNet) → SN (Subnet) → NIC (Network Interface) → VM**
+
+In Azure, you can attach an NSG at **two levels**:
+
+* **Subnet level (`SN`):** Protects *every* VM inside that subnet at once (most common and easier to manage).
+* **NIC level (`nic`):** Protects one specific **VM** individually.
+
+*Note:* If you attach NSGs to **both** the Subnet and the NIC, inbound traffic must be allowed by **both** NSGs to reach the VM.
+
+---
+
+### 3. NSG Rule Components (Third Image)
+
+When you create a single NSG rule (like allowing an admin to SSH into a Linux VM), you fill in these fields:
+
+| Setting | Example from Notes | What It Means |
+| --- | --- | --- |
+| **Source** | `admin ip` | Who is allowed to send the traffic (e.g., only your office IP instead of everyone) |
+| **Source Port** | `*` (Any) | The temporary port on the sender's laptop (usually left as `*` because it changes every connection) |
+| **Destination Port** | `22` | The port on the Azure VM (`22` for SSH, `443` for HTTPS, `80` for HTTP) |
+| **Protocol** | `TCP` | The communication protocol (`TCP`, `UDP`, `ICMP`, or `Any`) |
+| **Action** | `Allow` | What to do when traffic matches (`Allow` or `Deny`) |
+| **Priority** | `100` | The order in which Azure evaluates the rule (between `100` and `4096`) |
+| **Name** | `allow ssh` | A clear label so your team knows why the rule exists
+
+ |
+
+---
+
+### 4. How Priority Works (`100`, `200`, `300`)
+
+In Azure NSGs, **lower numbers have higher priority**—Azure checks rules from top to bottom and **stops at the first match**:
+
+1. **Priority `100` — SSH from Admin IP (Allow):** Checked first. If the request comes from the admin's IP on port `22`, Azure allows it immediately and skips rules `200` and `300`.
+
+
+2. **Priority `200` — HTTPS Traffic (Allow):** Checked next for normal web visitors on port `443`.
+
+
+3. **Priority `300` — SSH from Other Sources (Deny):** Checked last. Any other person on the internet trying to SSH into port `22` fails rule `100` (not the admin IP) and gets **blocked** here.
+
+*Real-time takeaway:* Always put specific **Allow** rules (like your admin IP) at a lower number (`100`) than broader **Deny** rules (`300`), otherwise the deny rule would block even the admin from logging in.
 
 
 
