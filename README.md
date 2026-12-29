@@ -1414,7 +1414,115 @@ $$\text{Usable IPs (AWS/Azure)} = \text{Total IPs} - 5$$
 
 Want to try solving one yourself—for example, **`10.0.2.0/25`**?
 
+<img width="847" height="598" alt="image" src="https://github.com/user-attachments/assets/951d4ee6-98d8-4c25-ad6c-3a9453b99361" />
+<img width="577" height="378" alt="image" src="https://github.com/user-attachments/assets/dc694138-a8e5-4d8e-8db2-d6170f7d6f09" />
+Here is a clean verification and breakdown of the three CIDR examples shown in your screenshot:
 
+### 1. `10.0.0.0/24`
+
+* **Host bits:** $32 - 24 = 8$
+* **Total IPs:** $2^8 = \mathbf{256}$ (`10.0.0.0` to `10.0.0.255`)
+* **Usable IPs (AWS/Azure):** $256 - 5 = \mathbf{251}$
+* *Real-time use:* A single subnet for one application tier (e.g., web servers or database servers).
+
+### 2. `10.0.0.0/16`
+
+* **Host bits:** $32 - 16 = 16$
+* **Total IPs:** $2^{16} = \mathbf{65,536}$ (`10.0.0.0` to `10.0.255.255`)
+* *Real-time use:* A full **AWS VPC** or **Azure VNet** (like `MyCustomVPC`), giving you plenty of room to carve out smaller `/24` or `/20` subnets inside it.
+
+### 3. `10.0.0.0/20`
+
+* **Host bits:** $32 - 20 = 12$
+* **Total IPs:** $2^{12} = \mathbf{4,096}$ (`10.0.0.0` to `10.0.15.255`)
+*(Note: the screenshot wrote `2/12 = 4096` as shorthand for `2¹² = 4096`.)*
+* **Usable IPs (AWS/Azure):** $4,096 - 5 = \mathbf{4,091}$
+* *Real-time use:* A large subnet (for example, the default VPC subnets AWS creates in each Availability Zone are `/20`s), or a Kubernetes/EKS/AKS node pool that needs thousands of IPs for pods and containers.
+
+### Quick Tip on the Last Line (`submit / add == ip`)
+
+That note refers to **subnetting**—splitting a big network into smaller subnets, each with its own IP range. For example, inside a `10.0.0.0/16` VPC, you can fit **16** separate `/20` subnets (`10.0.0.0/20`, `10.0.16.0/20`, `10.0.32.0/20`, and so on).
+
+how to divide `10.0.0.0/16` into **4 equal subnets** (Public 1, Public 2, Private 1, Private 2) for a real-time AWS/Azure setup?
+```python
+import ipaddress
+
+vpc = ipaddress.ip_network("10.0.0.0/16")
+subnets = list(vpc.subnets(prefixlen_diff=2)) # 2^2 = 4 equal subnets
+
+print(f"VPC: {vpc}, Total IPs: {vpc.num_addresses}")
+for i, s in enumerate(subnets, 1):
+    print(f"Subnet {i}: {s} | Range: {s.network_address} - {s.broadcast_address} | Total: {s.num_addresses} | Usable (AWS/Azure -5): {s.num_addresses - 5}")
+
+
+```
+
+```text
+VPC: 10.0.0.0/16, Total IPs: 65536
+Subnet 1: 10.0.0.0/18 | Range: 10.0.0.0 - 10.0.63.255 | Total: 16384 | Usable (AWS/Azure -5): 16379
+Subnet 2: 10.0.64.0/18 | Range: 10.0.64.0 - 10.0.127.255 | Total: 16384 | Usable (AWS/Azure -5): 16379
+Subnet 3: 10.0.128.0/18 | Range: 10.0.128.0 - 10.0.191.255 | Total: 16384 | Usable (AWS/Azure -5): 16379
+Subnet 4: 10.0.192.0/18 | Range: 10.0.192.0 - 10.0.255.255 | Total: 16384 | Usable (AWS/Azure -5): 16379
+
+
+```
+
+To divide a **`10.0.0.0/16`** VPC/VNet (`65,536` total IPs) into **4 equal subnets**, you borrow **2 bits** from the host portion (because $2^2 = 4$).
+
+### 1. The Math
+
+* **Original CIDR:** `/16`
+* **New CIDR:** $16 + 2 = \mathbf{/18}$
+* **Host bits left:** $32 - 18 = 14$
+* **Total IPs per subnet:** $2^{14} = \mathbf{16,384}$
+* **Usable IPs per subnet (AWS/Azure):** $16,384 - 5 = \mathbf{16,379}$
+
+*(AWS and Azure each reserve 5 IP addresses per subnet for internal networking, routing, and DNS.)*
+
+### 2. The 4 Equal Subnets (`10.0.0.0/16` Split)
+
+| Subnet Name | CIDR Block | IP Range | Total IPs | Usable IPs | Availability Zone |
+| --- | --- | --- | --- | --- | --- |
+| **Public Subnet 1** | `10.0.0.0/18` | `10.0.0.0 – 10.0.63.255` | 16,384 | 16,379 | AZ-1 (e.g., `ap-south-1a`) |
+| **Public Subnet 2** | `10.0.64.0/18` | `10.0.64.0 – 10.0.127.255` | 16,384 | 16,379 | AZ-2 (e.g., `ap-south-1b`) |
+| **Private Subnet 1** | `10.0.128.0/18` | `10.0.128.0 – 10.0.191.255` | 16,384 | 16,379 | AZ-1 (e.g., `ap-south-1a`) |
+| **Private Subnet 2** | `10.0.192.0/18` | `10.0.192.0 – 10.0.255.255` | 16,384 | 16,379 | AZ-2 (e.g., `ap-south-1b`) |
+
+### 3. How This Works in a Real-Time Setup
+
+1. **High Availability:** Placing one Public and one Private subnet in **two different Availability Zones (AZ-1 and AZ-2)** ensures your app stays online if one data center goes down.
+2. **Public Subnets (Internet-Facing):**
+* Hold resources that users need to reach—such as an **Application Load Balancer (ALB)**, **Nginx web servers**, or a **NAT Gateway**.
+* Attached to a **Route Table** that sends internet traffic (`0.0.0.0/0`) to the **Internet Gateway (IGW)**.
+
+
+3. **Private Subnets (Internal Only):**
+* Hold sensitive resources—such as **RDS/MySQL databases** or internal **backend API servers**—with **no direct public IP**.
+* Attached to a **Route Table** that routes outbound traffic (like downloading OS updates) through the **NAT Gateway** in the public subnet, while blocking direct inbound access from the internet.
+
+why we are doing this calc $16,384 - 5 = \mathbf{16,379}$  i did not understand
+We subtract **5** because **AWS and Azure automatically reserve 5 IP addresses in every subnet** for internal networking, so you cannot assign them to your VMs or instances.
+
+Using the first subnet **`10.0.0.0/18`** (`10.0.0.0` – `10.0.63.255`) as an example, here are the exact 5 reserved IPs:
+
+| IP Address | Who uses it | Why it is reserved |
+| --- | --- | --- |
+| **`10.0.0.0`** | Network address | Identifies the subnet itself (not assigned to any device) |
+| **`10.0.0.1`** | Router / Default gateway | Used by the VPC/VNet router to direct traffic |
+| **`10.0.0.2`** | DNS | Used by AWS/Azure for internal DNS resolution |
+| **`10.0.0.3`** | Future use | Reserved by AWS and Azure for future features |
+| **`10.0.63.255`** | Broadcast address | Standard last IP of the subnet (reserved in cloud VPCs/VNets) |
+
+### Why this matters in real life
+
+* **Total IPs** in the subnet = `16,384` (from `10.0.0.0` to `10.0.63.255`).
+* **First usable IP** you can actually attach to a VM or EC2 instance = **`10.0.0.4`**.
+* **Last usable IP** = **`10.0.63.254`**.
+* Everything in between gives you `16,384 - 5 = 16,379` **usable IPs**.
+
+*(In traditional on-premises networking, only **2** IPs are reserved—the first network address and the last broadcast address. Cloud providers like AWS and Azure reserve **3 extra**—`.1`, `.2`, and `.3`—making it **5** total.)*
+
+<img width="582" height="406" alt="image" src="https://github.com/user-attachments/assets/cff5fadd-7752-403a-b9db-f169e1298d0d" />
 
 
 
