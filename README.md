@@ -1527,9 +1527,7 @@ Using the first subnet **`10.0.0.0/18`** (`10.0.0.0` – `10.0.63.255`) as an ex
 
 Day - 5
 <img width="872" height="511" alt="image" src="https://github.com/user-attachments/assets/12e0d745-14d0-40ac-bdab-0e6311b4a346" />
-<img width="391" height="392" alt="image" src="https://github.com/user-attachments/assets/c0be2c02-22c6-4aa3-aeb4-a853bda69778" />
-<img width="391" height="392" alt="image" src="https://github.com/user-attachments/assets/e91022d6-0710-4a1b-ae6b-5269e80b4d9d" />
-<img width="391" height="392" alt="image" src="https://github.com/user-attachments/assets/f052e519-15fe-4e38-8bd1-43126e477443" />
+
 
 
 
