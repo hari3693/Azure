@@ -1627,5 +1627,15 @@ In Azure NSGs, **lower numbers have higher priority**—Azure checks rules from 
 
 *Real-time takeaway:* Always put specific **Allow** rules (like your admin IP) at a lower number (`100`) than broader **Deny** rules (`300`), otherwise the deny rule would block even the admin from logging in.
 
+Day - 6 Azure Networking - Practical
+search for the resource group
+<img width="1917" height="1087" alt="image" src="https://github.com/user-attachments/assets/be3d81d1-7ca3-41c5-9e99-a337cb7bde42" />
+<img width="1917" height="887" alt="image" src="https://github.com/user-attachments/assets/0446a15f-96bd-4496-a020-acacbd65b65d" />
+click on Create button.
+<img width="1917" height="1081" alt="image" src="https://github.com/user-attachments/assets/be6e8f15-22d9-4cdf-b916-41aaca52d2d7" />
+click on Review and Create button.
+<img width="1917" height="1097" alt="image" src="https://github.com/user-attachments/assets/388ad6d4-5515-4500-b6db-a02137bcb497" />
+click on Create button.
+
 
 
