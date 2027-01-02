@@ -1636,6 +1636,13 @@ click on Create button.
 click on Review and Create button.
 <img width="1917" height="1097" alt="image" src="https://github.com/user-attachments/assets/388ad6d4-5515-4500-b6db-a02137bcb497" />
 click on Create button.
+<img width="1917" height="1080" alt="image" src="https://github.com/user-attachments/assets/3a7791a3-60ca-4236-bcba-4f417dfe1b61" />
+we created the resource group sucessfully.
+
+Now create the virtual Network.
+<img width="1917" height="1100" alt="image" src="https://github.com/user-attachments/assets/bc6e8177-e36d-4ac9-958c-33815d24d086" />
+<img width="1917" height="587" alt="image" src="https://github.com/user-attachments/assets/a1baca0e-bf3e-43a3-a444-1efc9b871ed7" />
+<img width="1917" height="1076" alt="image" src="https://github.com/user-attachments/assets/f327560e-0b2e-4178-8a0b-9b4f97dfd426" />
 
 
 
