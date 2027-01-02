@@ -1822,6 +1822,28 @@ Even when each counter gets the exact same count of 10 customers, not every requ
 Completed the Day - 6
 
 Day - 7 - Part 1
+Introduction to load balancer
+Part - 2
+<img width="647" height="331" alt="image" src="https://github.com/user-attachments/assets/0c39bbe2-800c-4312-8f81-40406bf966ce" />
+Your notes break down the two types of Azure Load Balancers and the four core components that make them work, continuing the supermarket analogy.
+
+### 1. Public vs. Internal Load Balancer
+
+* **Public Load Balancer:** Faces the internet using a public IP address to receive traffic from external customers and route it to your VMs (e.g., public websites, customer-facing APIs).
+* **Internal Load Balancer:** Sits inside your private Virtual Network (VNet) with a private IP address—used for internal applications, employees, or traffic between backend tiers (like connecting an app server to a database tier).
+
+### 2. Core Load Balancer Components
+
+| Component | Supermarket Analogy | What It Does in Azure |
+| --- | --- | --- |
+| **Frontend IP** | Entrance | The IP address where incoming traffic arrives at the load balancer. |
+| **Backend Pool** | Billing counters | The group of VMs (or VMSS instances) that actually handle the requests. |
+| **Health Probe** | Supervisor | Periodically checks whether each backend VM is alive and responding (via TCP, HTTP, or HTTPS). If a VM fails the check, the load balancer stops sending new traffic to it until it recovers. |
+| **Load Balancing Rule** | Routing instructions | Maps incoming traffic (frontend IP + port, like port `80`) to the backend pool + port, using a specific health probe. |
+
+*(Quick note on the **Health Probe** at the bottom of your notes: you typically configure the **protocol/port**, the **interval** between checks—e.g., every 5 or 15 seconds—and the **unhealthy threshold**, which is how many consecutive failed checks it takes before a VM is pulled from rotation.)* 
+
+
 
 
 
