@@ -1643,6 +1643,106 @@ Now create the virtual Network.
 <img width="1917" height="1100" alt="image" src="https://github.com/user-attachments/assets/bc6e8177-e36d-4ac9-958c-33815d24d086" />
 <img width="1917" height="587" alt="image" src="https://github.com/user-attachments/assets/a1baca0e-bf3e-43a3-a444-1efc9b871ed7" />
 <img width="1917" height="1076" alt="image" src="https://github.com/user-attachments/assets/f327560e-0b2e-4178-8a0b-9b4f97dfd426" />
+<img width="1917" height="1085" alt="image" src="https://github.com/user-attachments/assets/7ae61115-9534-423d-8175-f03080e7eeb3" />
+In the Address space tab click on edit icon and create a subnet.
+<img width="1917" height="1097" alt="image" src="https://github.com/user-attachments/assets/5d063ec3-ad8b-48d8-b07a-05ed012c854a" />
+<img width="1917" height="1072" alt="image" src="https://github.com/user-attachments/assets/f706b780-1480-481d-bdcb-877e8cef2f31" />
+subnet created - click on Add a subnet button and create another subnet.
+<img width="1917" height="1087" alt="image" src="https://github.com/user-attachments/assets/66a4739f-549c-4e15-a94a-528ae5c63c89" />
+<img width="1917" height="1086" alt="image" src="https://github.com/user-attachments/assets/629d4fb1-663d-46ea-895f-c5754205748e" />
+we sucessfully created another subnet.
+Now create another subnet for db. click on Add a subnet button.
+<img width="1917" height="1112" alt="image" src="https://github.com/user-attachments/assets/eed03908-20de-4c29-8d1d-71df676b8afc" />
+<img width="1917" height="1097" alt="image" src="https://github.com/user-attachments/assets/2b327ab0-8070-4192-a9a3-526cc6d0ffbd" />
+we created another subnet sucessfully.
+click on review and create button
+<img width="346" height="292" alt="image" src="https://github.com/user-attachments/assets/f02e7258-a7b7-4c33-a252-b4982609877a" />
+<img width="1917" height="1077" alt="image" src="https://github.com/user-attachments/assets/348ce60f-15d7-41fa-8f33-ad47f371c78b" />
+click on create button.
+<img width="1917" height="1057" alt="image" src="https://github.com/user-attachments/assets/9a53373d-b55d-4319-91d1-a9bd4b74422f" />
+<img width="1917" height="1057" alt="image" src="https://github.com/user-attachments/assets/e61369f7-e62b-4fdc-b8c2-d374a28328d4" />
+<img width="1917" height="1092" alt="image" src="https://github.com/user-attachments/assets/d182d8c4-bb8a-4a36-814f-048cfb3bf4d4" />
+sucessfully created the virtual network with 3 subnets.
+Why it is showing only 3 available ips?
+Because each subnet is configured with a **`/29`** CIDR block, it only has **8 total IP addresses**, and **Azure always reserves 5 IP addresses** in every subnet:
+
+$$2^{(32 - 29)} = 2^3 = 8 \text{ total IPs}$$
+
+$$8 - 5 = \mathbf{3 \text{ available IPs}}$$
+
+Using your first subnet (`10.0.0.0/29`) as an example, here is how those 8 addresses are allocated:
+
+* **`10.0.0.0`** — Network address *(reserved)*
+* **`10.0.0.1`** — Default gateway *(reserved)*
+* **`10.0.0.2` & `10.0.0.3`** — Azure DNS mapping *(reserved)*
+* **`10.0.0.4`, `10.0.0.5`, `10.0.0.6`** — **Available for your resources**
+* **`10.0.0.7`** — Network broadcast address *(reserved)*
+
+The exact same math applies to `10.0.0.16/29` and `10.0.0.32/29`—which is why all three show `3` available IPs. If you need more usable addresses, choose a smaller prefix number when creating the subnet (for example, a `/28` gives $16 - 5 = 11$ IPs, and a `/24` gives $256 - 5 = 251$ IPs).
+
+Now create a Network security group
+<img width="1917" height="786" alt="image" src="https://github.com/user-attachments/assets/589833cf-3fab-41cb-9914-a562ebf85d82" />
+click on Create button.
+<img width="1917" height="1089" alt="image" src="https://github.com/user-attachments/assets/d5937f31-e61d-4353-bfcf-cd7d06ae81aa" />
+<img width="1917" height="1072" alt="image" src="https://github.com/user-attachments/assets/7212a3b3-5cb4-4d39-80c3-a794305a89e9" />
+click on Next+Review+Create button.
+<img width="1917" height="1092" alt="image" src="https://github.com/user-attachments/assets/775f5c73-9677-4cfd-ae69-2628b7a293ad" />
+click on Create button.
+<img width="1917" height="1080" alt="image" src="https://github.com/user-attachments/assets/2fe47e1e-2aa6-4c1e-bb34-ea4ce8574d36" />
+nsg-web is the resource group for the netwrok security group that we created sucessfully.
+vnet-Azure is the virtual network.
+click on nsg-web now.
+<img width="1917" height="1065" alt="image" src="https://github.com/user-attachments/assets/0c93a47f-373e-4376-8cb9-13b0fb30c016" />
+we can see the inbound and outbound rules here.
+
+<img width="1917" height="1086" alt="image" src="https://github.com/user-attachments/assets/470d5a9b-40a6-4826-848b-0a954cf854f8" />
+Let us delete the nsg-web security group and create a new one.
+<img width="1917" height="1092" alt="image" src="https://github.com/user-attachments/assets/6a18b83d-34f4-4cfc-9f67-70e991db1d4f" />
+click on Create button now.
+<img width="1911" height="1087" alt="image" src="https://github.com/user-attachments/assets/031a078a-1ec0-43cc-84f8-f4b49994cea9" />
+<img width="1917" height="1090" alt="image" src="https://github.com/user-attachments/assets/2db57d45-9c5b-4eca-99b8-1724502d3c12" />
+click on Create button now.
+<img width="1917" height="696" alt="image" src="https://github.com/user-attachments/assets/456ae015-db4a-4b11-a72e-b32697430341" />
+click on Gotoresource button now.
+<img width="1917" height="1077" alt="image" src="https://github.com/user-attachments/assets/b79276ed-a4b2-4a27-927d-f772d20f9064" />
+
+Now create a virtual machine and attach this virtual network to it.
+<img width="1917" height="1101" alt="image" src="https://github.com/user-attachments/assets/d38f60c0-6724-407f-b0e9-48947aa05c33" />
+<img width="1917" height="1087" alt="image" src="https://github.com/user-attachments/assets/ab215bfc-6603-47f3-ab56-0419aa794fac" />
+click on Create button and create a virtual machine now.
+<img width="1917" height="1097" alt="image" src="https://github.com/user-attachments/assets/c721a785-fe56-409d-a087-c86e053403aa" />
+<img width="1917" height="1107" alt="image" src="https://github.com/user-attachments/assets/1edd5b34-5b60-42ee-b0bb-ee58c40e78ee" />
+<img width="1917" height="1099" alt="image" src="https://github.com/user-attachments/assets/5e51e33d-8810-4386-8d9b-d078eaac9cf9" />
+click on Create button now.
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/06a8ab52-0e5e-4e58-8118-8538b16fa16f" />
+<img width="1917" height="1101" alt="image" src="https://github.com/user-attachments/assets/8809de20-677d-43c8-af2f-55cbf0091ab3" />
+delete the virtual machine now.
+<img width="1917" height="1072" alt="image" src="https://github.com/user-attachments/assets/f530f668-466a-4f99-8959-0be10299477c" />
+deleted the virtual machine
+
+now create a new virtual machine
+<img width="1917" height="1087" alt="image" src="https://github.com/user-attachments/assets/603c17af-427a-48f4-b524-39ff89321627" />
+<img width="1917" height="1082" alt="image" src="https://github.com/user-attachments/assets/d216f9ee-b2ad-4c70-89d7-a2b734a44c47" />
+<img width="1917" height="1100" alt="image" src="https://github.com/user-attachments/assets/456ac496-430f-4842-9994-45a7c8f49fa7" />
+<img width="1917" height="1076" alt="image" src="https://github.com/user-attachments/assets/8c4a584a-0666-44d1-a97a-25fc3ef61e3f" />
+click on the Subnet dropdown and select all the 3 subnets created.
+now click on Review & Create button.
+it will create the 3 instances for each subnet.
+<img width="1917" height="1087" alt="image" src="https://github.com/user-attachments/assets/a5a8d3e7-c155-49dd-ab85-6ed2f4962394" />
+click on Create button now.
+<img width="1917" height="865" alt="image" src="https://github.com/user-attachments/assets/9d29df2e-9947-4109-9044-e26f8af1200d" />
+what we did?
+step 1 - created the virtual network
+step 2 - created the network security group
+step 3 - than attach the virtual network along with the subnet to the virtual machnie - while creating the virtual machine.
+
+SCALING IN AZURE
+
+
+
+
+
+
 
 
 
