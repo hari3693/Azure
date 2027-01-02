@@ -1767,6 +1767,62 @@ search for Virtual Machine Scale Sets > click on it
 click on Create button.
 <img width="1917" height="1085" alt="image" src="https://github.com/user-attachments/assets/0cf3d112-7414-4255-a2c3-298bf339d8ff" />
 <img width="1917" height="1106" alt="image" src="https://github.com/user-attachments/assets/357a34c1-6873-493a-a877-bf2a04c9aaea" />
+change the instance count to 2 and Region  to east asia > than the error at the Size column is gone.
+<img width="1917" height="1075" alt="image" src="https://github.com/user-attachments/assets/a333d424-198d-4064-bc3e-4acff5a4b955" />
+<img width="1917" height="1100" alt="image" src="https://github.com/user-attachments/assets/86c546aa-962a-44e9-927e-fe86389543d3" />
+<img width="1917" height="1082" alt="image" src="https://github.com/user-attachments/assets/56f12ece-e4fc-4476-a0ed-cc05491bea65" />
+<img width="1917" height="1090" alt="image" src="https://github.com/user-attachments/assets/1adb40e1-3c7b-42a6-9354-bbace37ff124" />
+click on edit virtual network in Virtual Networks
+Do not edit anything in the Networking click Next button > just select the Azure load balancing option in Load balancing tab and click next
+<img width="1917" height="1102" alt="image" src="https://github.com/user-attachments/assets/5ee5c6c5-40cb-478e-be94-ac6806e30974" />
+<img width="1912" height="1082" alt="image" src="https://github.com/user-attachments/assets/8145bcee-6b6c-4477-baf4-96dec4bffea1" />
+<img width="1917" height="1082" alt="image" src="https://github.com/user-attachments/assets/7207ed1c-1cf0-49f4-a0db-0061fcfdbedd" />
+<img width="1917" height="1080" alt="image" src="https://github.com/user-attachments/assets/a239254a-7ae7-4890-aff8-5e00afc043a6" />
+Go to Networking tab > we need to create the load balancer alwo.
+select the Load balancing options as None and click Next
+<img width="1917" height="1092" alt="image" src="https://github.com/user-attachments/assets/a8d4cd1d-4cef-445e-b0c6-c0ad7b9f0c0c" />
+click on Review and Create button now.
+<img width="1917" height="1070" alt="image" src="https://github.com/user-attachments/assets/b82c0d45-b73c-471c-b245-515225f31db7" />
+<img width="1917" height="1090" alt="image" src="https://github.com/user-attachments/assets/932a1a17-24f5-415e-a62f-11dedeb00854" />
+we sucessfully created the auto scaling group.
+<img width="1921" height="1075" alt="image" src="https://github.com/user-attachments/assets/592641f9-9df8-4ced-abbd-a0ef4810e8da" />
+we can see that the virtual machines are created using the Auto scaling in East Asia region sucessfully.
+Auto scaling concept is completed.
+
+Module - AZURE LOAD BALANCER
+<img width="791" height="558" alt="image" src="https://github.com/user-attachments/assets/41228d06-5770-4ec4-a527-62e8600b879a" />
+Your notes use a **supermarket checkout analogy** to explain how **load balancing** works—and why simply splitting requests equally can still cause delays.
+
+### 1. Basic Load Balancing (Equal Split)
+
+* **30 customers / 3 counters** = **10 bills per counter**.
+* In Azure terms, this is **30 incoming requests** distributed across **3 backend servers** so no single server gets overwhelmed while the other two sit idle.
+
+### 2. The Bottleneck Problem (Heavy vs. Light Requests)
+
+Even when each counter gets the exact same count of 10 customers, not every request takes the same effort:
+
+* **Counter 1** gets **3 customers with 300+ items**—billing them takes much longer, delaying the remaining customers stuck in that line.
+* **Counters 2 and 3** get quick **1–9 item** baskets, finish fast, and sit free.
+* This illustrates why real-world load balancing needs **monitoring** (and smart routing) rather than just blindly handing out equal counts.
+
+---
+
+### 3. Module 8 Azure Topics in Your Header
+
+* **Azure Load Balancer (Layer 4 – TCP/UDP):** Distributes network traffic across healthy backend VMs (like your VMSS).
+* **Public Load Balancer:** Takes traffic from the internet and sends it to your VMs.
+* **Internal Load Balancer:** Routes private traffic *inside* your Azure VNet (for example, between a web tier and a database/app tier).
+
+
+* **Health Probes:** Regularly checks whether each backend VM is responding; if a server goes down or stops replying, the load balancer stops sending new traffic to it.
+* **Load Balancing Rules:** Defines which incoming frontend IP and port (e.g., port `80` or `443`) maps to which backend pool and port.
+* **Application Gateway (Layer 7 – HTTP/HTTPS):** A smarter web load balancer that inspects URLs, paths (like `/images` vs. `/orders`), and SSL certificates—plus optional **WAF (Web Application Firewall)** to block common web attacks like SQL injection and cross-site scripting (XSS).
+
+Completed the Day - 6
+
+Day - 7 - Part 1
+
 
 
 
