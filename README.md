@@ -1737,6 +1737,36 @@ step 2 - created the network security group
 step 3 - than attach the virtual network along with the subnet to the virtual machnie - while creating the virtual machine.
 
 SCALING IN AZURE
+<img width="707" height="412" alt="image" src="https://github.com/user-attachments/assets/00387f3b-702f-4291-aad1-143e489ac8bc" />
+Your notes summarize how **scaling** works in **Microsoft Azure**—specifically the difference between resizing a single VM and adding/removing multiple VMs automatically.
+
+### 1. Vertical Scaling (Change VM Size)
+
+You keep the **same number of VMs**, just change the power (CPU, RAM, disk) of the machine.
+
+* **Scale Up:** Upgrade to a bigger VM (e.g., from a *4-seater* to a *7-seater*—more CPU/RAM).
+* **Scale Down:** Downgrade to a smaller VM (e.g., from a *7-seater* back to a *4-seater*—less CPU/RAM to save money).
+* *Azure note:* Vertical scaling usually requires a VM restart and hits a maximum hardware size limit depending on the region; Azure Monitor Autoscale does not handle vertical scaling automatically.
+
+### 2. Horizontal Scaling (Change VM Count)
+
+You keep the VM size the same and change the **number of VMs** running your app.
+
+* **Scale Out:** Add more VM instances when demand/orders spike (e.g., *5 VMs + 10 more = 15 VMs* to handle high orders).
+* **Scale In:** Remove extra VM instances when orders drop (e.g., *10 VMs − 9 = 1 VM*) so you don't pay for idle servers.
+
+### 3. The Azure Services Behind It
+
+* **VMSS (Virtual Machine Scale Sets):** The Azure service that lets you deploy and manage an entire fleet of identical, load-balanced VMs from one place (supporting up to 1,000 VMs per scale set for standard marketplace images).
+* **Azure Monitor Autoscale:** Watches your fleet 24/7 and automatically **scales out** or **scales in** based on rules you define—such as CPU usage (e.g., add VMs if average CPU > 70%, remove VMs if CPU < 30%), memory, queue length, a fixed schedule, or AI-based predictive patterns. You also set **minimum**, **maximum**, and **default** instance limits so it never drops below your baseline (like `1` server) or exceeds your budget.
+
+Practical
+search for Virtual Machine Scale Sets > click on it
+<img width="1917" height="1091" alt="image" src="https://github.com/user-attachments/assets/3c145803-ba90-43c0-935d-cdb932e0d5c3" />
+<img width="1917" height="975" alt="image" src="https://github.com/user-attachments/assets/0913f65d-95d4-4dd0-96f9-f024d26905d8" />
+click on Create button.
+<img width="1917" height="1085" alt="image" src="https://github.com/user-attachments/assets/0cf3d112-7414-4255-a2c3-298bf339d8ff" />
+<img width="1917" height="1106" alt="image" src="https://github.com/user-attachments/assets/357a34c1-6873-493a-a877-bf2a04c9aaea" />
 
 
 
