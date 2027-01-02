@@ -1843,6 +1843,49 @@ Your notes break down the two types of Azure Load Balancers and the four core co
 
 *(Quick note on the **Health Probe** at the bottom of your notes: you typically configure the **protocol/port**, the **interval** between checks—e.g., every 5 or 15 seconds—and the **unhealthy threshold**, which is how many consecutive failed checks it takes before a VM is pulled from rotation.)* 
 
+<img width="732" height="668" alt="image" src="https://github.com/user-attachments/assets/cc11d838-63c6-410c-9637-c3ce2078a3d5" />
+<img width="697" height="765" alt="image" src="https://github.com/user-attachments/assets/3d9199ab-fab6-4f0e-86cc-8107594a9758" />
+Your notes finish out **Module 8** by covering health probe types, load balancing rule settings, **Application Gateway (Layer 7)** with **WAF**, and a direct comparison against **Azure Load Balancer (Layer 4)**—plus the AWS equivalents.
+
+### 1. Health Probe Types
+
+* **TCP:** Checks if the backend VM's port is reachable and accepts a connection.
+* **HTTP:** Sends a web request and checks whether the web application returns a successful status code (typically `200 OK`).
+* **HTTPS:** Same as HTTP, but checks the application securely over TLS/HTTPS.
+
+### 2. Load Balancing Rule Example
+
+When a customer places an order, the load balancer uses these settings to route the request:
+
+* **Protocol:** `TCP` or `UDP` *(note: your second screenshot has a small typo saying `ump`—that should be `UDP`)*
+* **Frontend port:** `80` (where traffic enters)
+* **Backend port:** `80` (where traffic lands on the VMs)
+* **Backend pool:** `vm1, vm2, vm3`
+* **Health probe:** `HTTP`
+
+### 3. Application Gateway & WAF (Layer 7)
+
+Unlike a basic Layer 4 Load Balancer, **Application Gateway** works at **OSI Layer 7 (HTTP/HTTPS)** and understands the actual content of web requests.
+
+* **Smart Routing (Hospital Analogy):** Just like a hospital reception desk sends a **fever** patient to general medicine, an **eye** patient to ophthalmology, and a **dental** patient to a dentist, Application Gateway routes web traffic based on the URL, path, or hostname (e.g., `/orders` goes to order servers, `/payment` goes to payment servers).
+* **Web Application Firewall – WAF (Mall Security Analogy):** Just like mall security checks bags for prohibited items (food, knives, blades), WAF inspects incoming HTTP/HTTPS traffic and blocks threats before they reach your servers:
+* **SQL Injection (SQLi):** Malicious database queries hidden in form inputs or URLs.
+* **Cross-Site Scripting (XSS):** Malicious scripts injected into web pages.
+* **Malicious HTTP requests:** Bots, scanners, or malformed traffic.
+
+
+
+### 4. Azure Load Balancer vs. Application Gateway
+
+| Feature | Azure Load Balancer | Application Gateway |
+| --- | --- | --- |
+| **OSI Layer** | Layer 4 (Transport) | Layer 7 (Application) |
+| **Protocols** | TCP, UDP | HTTP, HTTPS |
+| **Routing Based On** | IP address and Port | URL, Path, Hostname |
+| **WAF Support** | No | Yes (with WAF tier) |
+| **AWS Equivalent** | NLB (Network Load Balancer) | ALB (Application Load Balancer) |
+
+
 
 
 
